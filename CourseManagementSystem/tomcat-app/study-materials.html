@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials | Course Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .materials-content {
+            padding: 30px;
+            color: #30234b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #6941c6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .materials-heading {
+            margin-bottom: 24px;
+        }
+
+        .materials-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .materials-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .material-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #eee8ff;
+            box-shadow: 0 5px 20px rgba(40, 25, 80, 0.08);
+        }
+
+        .material-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #eee8ff;
+            border-radius: 13px;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .material-card h3 {
+            margin: 0 0 10px;
+        }
+
+        .material-card p {
+            color: #716982;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .material-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 10px;
+            background: #f1edff;
+            color: #6941c6;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="materials-content">
+        <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+
+        <header class="materials-heading">
+            <h1>Study Materials</h1>
+            <p>Find learning resources for your courses.</p>
+        </header>
+
+        <section class="materials-list">
+            <article class="material-card">
+                <div class="material-icon">☕</div>
+                <h3>Java Programming Notes</h3>
+                <p>Study notes for Java programming concepts and fundamentals.</p>
+                <span class="material-status">Resource example</span>
+            </article>
+
+            <article class="material-card">
+                <div class="material-icon">🌳</div>
+                <h3>Data Structures Notes</h3>
+                <p>Learning material covering arrays, stacks, queues and trees.</p>
+                <span class="material-status">Resource example</span>
+            </article>
+
+            <article class="material-card">
+                <div class="material-icon">🗄️</div>
+                <h3>DBMS Notes</h3>
+                <p>Reference material for SQL, relational databases and queries.</p>
+                <span class="material-status">Resource example</span>
+            </article>
+
+            <article class="material-card">
+                <div class="material-icon">🌐</div>
+                <h3>Web Technology Notes</h3>
+                <p>Learning resources for HTML, CSS and web fundamentals.</p>
+                <span class="material-status">Resource example</span>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

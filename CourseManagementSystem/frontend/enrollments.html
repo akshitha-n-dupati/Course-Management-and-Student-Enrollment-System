@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enrollments - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item active">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+
+            <p class="dsa-phase">Phase 1 &middot; Linear Data Structures</p>
+            <h1 class="dsa-title">My Enrollments</h1>
+            <p class="dsa-subtitle">Enrollment requests wait in a queue; confirmed ones go on a stack. Both are built with linked lists.</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Queue using Linked List: Enqueue</h2></div>
+                <p class="dsa-hint">A student requests a course (the course must exist on the Courses page). New requests join the rear of the queue.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="student" placeholder="Student name">
+                    <input class="dsa-input" id="code" placeholder="Course code">
+                    <button class="dsa-btn" onclick="enqueue()">Enqueue</button>
+                </div>
+            </div>
+
+            <div class="dsa-two-col">
+                <div class="dashboard-box">
+                    <div class="box-heading"><h2>Queue (First In, First Out)</h2></div>
+                    <p class="dsa-hint">Dequeue serves the request at the front and confirms it.</p>
+                    <button class="dsa-btn" onclick="send({action:'dequeue'})">Dequeue (Serve Front)</button>
+                    <ul class="dsa-list" id="queue"><li class="empty">Queue is empty</li></ul>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-heading"><h2>Stack using Linked List (Last In, First Out)</h2></div>
+                    <p class="dsa-hint">Confirmed enrollments are pushed here. Undo pops the latest one.</p>
+                    <button class="dsa-btn danger" onclick="send({action:'undo'})">Undo Last Enrollment (Pop)</button>
+                    <ul class="dsa-list" id="stack"><li class="empty">Stack is empty</li></ul>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Stack for Expression Handling</h2></div>
+                <p class="dsa-hint">Checks brackets and evaluates an expression using stacks. Try (3+4)*2 or ((3+4).</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="expr" placeholder="e.g. (3+4)*2">
+                    <button class="dsa-btn" onclick="send({action:'expression', expr: val('expr')})">Check and Evaluate</button>
+                </div>
+                <div class="dsa-result" id="result"></div>
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function fill(id, items, emptyText, badge) {
+        var el = document.getElementById(id);
+        el.innerHTML = '';
+        if (!items.length) {
+            var li = document.createElement('li');
+            li.className = 'empty';
+            li.textContent = emptyText;
+            el.appendChild(li);
+            return;
+        }
+        items.forEach(function (t, i) {
+            var li = document.createElement('li');
+            li.appendChild(document.createTextNode((i + 1) + '.  ' + t));
+            if (i === 0) {
+                var b = document.createElement('span');
+                b.className = 'dsa-badge';
+                b.textContent = badge;
+                li.appendChild(b);
+            }
+            el.appendChild(li);
+        });
+    }
+
+    function send(params) {
+        fetch('enrollment?' + new URLSearchParams(params))
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                show(d.message, d.ok);
+                fill('queue', d.queue, 'Queue is empty', 'FRONT');
+                fill('stack', d.stack, 'Stack is empty', 'TOP');
+
+                var res = document.getElementById('result');
+                if (params.action === 'expression') {
+                    res.style.display = 'block';
+                    res.textContent = d.ok
+                        ? 'Brackets balanced. Result = ' + d.result
+                        : (d.balanced === false ? 'Brackets NOT balanced. ' : '') + d.message;
+                } else {
+                    res.style.display = 'none';
+                }
+            })
+            .catch(function () { show('Cannot reach the server. Is Tomcat running?', false); });
+    }
+
+    function enqueue() {
+        send({ action: 'enqueue', student: val('student'), code: val('code') });
+        document.getElementById('student').value = '';
+    }
+
+    send({ action: 'view' });
+</script>
+</body>
+
+</html>

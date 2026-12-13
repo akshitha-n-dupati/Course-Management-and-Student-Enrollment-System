@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+
+                <span>Admin</span>
+
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- ================= SIDEBAR ================= -->
+
+               
+<aside class="sidebar">
+  <nav class="sidebar-menu">
+
+    <a href="dashboard.html" class="sidebar-item active">
+      <span class="menu-icon">▦</span>
+      <span>Dashboard</span>
+    </a>
+
+    <a href="courses.html" class="sidebar-item">
+      <span class="menu-icon">▤</span>
+      <span>Courses</span>
+    </a>
+
+    <a href="subjects.html" class="sidebar-item">
+      <span class="menu-icon">📚</span>
+      <span>Subjects</span>
+    </a>
+
+    <a href="study-materials.html" class="sidebar-item">
+      <span class="menu-icon">📖</span>
+      <span>Study Materials</span>
+    </a>
+
+        <a href="students" class="sidebar-item">
+      <span class="menu-icon">♙</span>
+      <span>Students</span>
+    </a>
+
+    <a href=enrollments.html class="sidebar-item">
+      <span class="menu-icon">▣</span>
+      <span>My Enrollments</span>
+    </a>
+
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <a href="login.html" class="sidebar-item logout-item">
+    <span class="menu-icon">⇥</span>
+    <span>Logout</span>
+  </a>
+
+  <div class="sidebar-bottom">
+    <div class="graduation-art">🎓</div>
+    <p>Better Learning</p>
+    <strong>Brighter Future</strong>
+    <div class="small-line"></div>
+  </div>
+</aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+
+
+            <!-- ================= WELCOME BANNER ================= -->
+
+            <section class="welcome-banner">
+
+                <div class="welcome-text">
+
+                    <h1>
+                        Welcome back,
+                        <span>Admin!</span>
+                    </h1>
+
+                    <p>
+                        Manage your courses, track your progress and
+                        <br>
+                        achieve your academic goals with ease.
+                    </p>
+
+                </div>
+
+
+                <div class="banner-illustration">
+
+                    <div class="laptop">
+                        <div class="laptop-screen">
+                            🎓
+                        </div>
+                    </div>
+
+                    <div class="books">
+                        📚
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= DASHBOARD BODY ================= -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- ================= LEFT / CENTER ================= -->
+
+                <div class="dashboard-center">
+
+
+                    <!-- STATISTICS -->
+
+                    <section class="stats-grid">
+
+                        <div class="stat-card purple-card">
+
+                            <div class="stat-icon">
+                                📖
+                            </div>
+
+                            <p>Total Courses</p>
+
+                            <h2>5</h2>
+
+                            <span class="stat-update green">
+                                ↑ 2 new this month
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card blue-card">
+
+                            <div class="stat-icon">
+                                👤
+                            </div>
+
+                            <p>Enrolled Courses</p>
+
+                            <h2>2</h2>
+
+                            <span class="stat-update green">
+                                ↑ 1 new enrollment
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card green-card">
+
+                            <div class="stat-icon">
+                                ✓
+                            </div>
+
+                            <p>Completed Courses</p>
+
+                            <h2>0</h2>
+
+                            <span class="stat-update neutral">
+                                → No change
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card pink-card">
+
+                            <div class="stat-icon">
+                                ▤
+                            </div>
+
+                            <p>Pending Assignments</p>
+
+                            <h2>3</h2>
+
+                            <span class="stat-update pink">
+                                ↑ 1 due soon
+                            </span>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- LOWER CONTENT -->
+
+                    <section class="lower-grid">
+
+
+                        <!-- QUICK ACTIONS -->
+
+                        
+<div class="action-grid">
+
+    <a href="courses.html" class="action-card purple-action">
+        <div class="action-icon">📖</div>
+        <span>Browse Courses</span>
+        <b>→</b>
+    </a>
+
+    <a href="enroll" class="action-card blue-action">
+        <div class="action-icon">▣</div>
+        <span>My Enrollments</span>
+        <b>→</b>
+    </a>
+
+    <a href="subjects.html" class="action-card green-action">
+        <div class="action-icon">📚</div>
+        <span>View Subjects</span>
+        <b>→</b>
+    </a>
+
+    <a href="study-materials.html" class="action-card pink-action">
+        <div class="action-icon">📄</div>
+        <span>Study Materials</span>
+        <b>→</b>
+    </a>
+
+</div>
+
+
+                        <!-- RECENT ACTIVITY -->
+
+                        <div class="dashboard-box recent-activity">
+
+                            <div class="box-heading">
+
+                                <h2>
+                                    ◷ Recent Activity
+                                </h2>
+
+                                <a href="#">
+                                    View All
+                                </a>
+
+                            </div>
+
+
+                            <div class="activity-list">
+
+
+                                <div class="activity-item">
+
+                                    <div class="activity-icon blue">
+                                        ♙
+                                    </div>
+
+                                    <div class="activity-info">
+
+                                        <strong>
+                                            New student registered
+                                        </strong>
+
+                                        <span>
+                                            Rahul Sharma
+                                        </span>
+
+                                    </div>
+
+                                    <time>
+                                        2 hours ago
+                                    </time>
+
+                                </div>
+
+
+                                <div class="activity-item">
+
+                                    <div class="activity-icon green">
+                                        📖
+                                    </div>
+
+                                    <div class="activity-info">
+
+                                        <strong>
+                                            Course added
+                                        </strong>
+
+                                        <span>
+                                            Web Technology
+                                        </span>
+
+                                    </div>
+
+                                    <time>
+                                        4 hours ago
+                                    </time>
+
+                                </div>
+
+
+                                <div class="activity-item">
+
+                                    <div class="activity-icon pink">
+                                        ▣
+                                    </div>
+
+                                    <div class="activity-info">
+
+                                        <strong>
+                                            Study material uploaded
+                                        </strong>
+
+                                        <span>
+                                            Java Basics.pdf
+                                        </span>
+
+                                    </div>
+
+                                    <time>
+                                        6 hours ago
+                                    </time>
+
+                                </div>
+
+
+                                <div class="activity-item">
+
+                                    <div class="activity-icon purple">
+                                        ✓
+                                    </div>
+
+                                    <div class="activity-info">
+
+                                        <strong>
+                                            Assignment submitted
+                                        </strong>
+
+                                        <span>
+                                            DSA Assignment
+                                        </span>
+
+                                    </div>
+
+                                    <time>
+                                        1 day ago
+                                    </time>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ================= RIGHT SIDEBAR ================= -->
+
+                <aside class="dashboard-right">
+
+
+                    <!-- TODAY -->
+
+                    <div class="right-box calendar-box">
+
+                        <div class="right-heading">
+
+                            <h2>
+                                ▣ &nbsp; Today
+                            </h2>
+
+                            <span>
+                                September 9, 2026
+                            </span>
+
+                        </div>
+
+
+                        <div class="week">
+
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+
+                        </div>
+
+
+                        <div class="dates">
+
+                            <span>6</span>
+                            <span>7</span>
+                            <span>8</span>
+                            <span class="today">9</span>
+                            <span>10</span>
+                            <span>11</span>
+                            <span>12</span>
+
+                        </div>
+
+
+                        <div class="event-message">
+
+                            <strong>
+                                ▣ &nbsp; No upcoming events
+                            </strong>
+
+                            <p>
+                                You're all caught up!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK INFO -->
+
+                    <div class="right-box">
+
+                        <div class="right-title">
+                            ♧ &nbsp; Quick Info
+                        </div>
+
+
+                        <div class="quote-box">
+
+                            <span class="quote-mark">“</span>
+
+                            <p>
+                                Small steps every day
+                                <br>
+                                lead to big results.
+                            </p>
+
+                            <span class="quote-graduation">
+                                🎓
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- USEFUL LINKS -->
+
+                    <div class="right-box useful-links">
+
+                        <div class="right-title">
+                            🔗 &nbsp; Useful Links
+                        </div>
+
+
+                        <a href="#">
+                            <span>♡ &nbsp; Course Catalog</span>
+                            <b>›</b>
+                        </a>
+
+
+                        <a href="#">
+                            <span>▣ &nbsp; Academic Calendar</span>
+                            <b>›</b>
+                        </a>
+
+
+                        <a href="#">
+                            <span>❔ &nbsp; Help & Support</span>
+                            <b>›</b>
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+
+        <span>
+            © 2026 Course Management System. All rights reserved.
+        </span>
+
+        <span>
+            Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed
+        </span>
+
+    </footer>
+
+</body>
+
+</html>

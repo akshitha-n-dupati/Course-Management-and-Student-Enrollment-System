@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects | Course Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .subjects-content {
+            padding: 30px;
+        }
+
+        .subjects-heading {
+            margin-bottom: 24px;
+        }
+
+        .subjects-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(40, 25, 80, 0.08);
+            border: 1px solid #eee8ff;
+        }
+
+        .subject-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: #eee8ff;
+            color: #6c3bd1;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .subject-card h3 {
+            margin: 0 0 16px;
+            color: #30234b;
+        }
+
+        .subject-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+            color: #716982;
+            font-size: 14px;
+        }
+
+        .subject-info strong {
+            color: #51339b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #6941c6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <main class="subjects-content">
+        <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+
+        <header class="subjects-heading">
+            <h1>Subjects</h1>
+            <p>Explore the subjects available in your course management system.</p>
+        </header>
+
+        <section class="subjects-grid">
+            <article class="subject-card">
+                <div class="subject-icon">⌨</div>
+                <h3>Java Programming</h3>
+                <div class="subject-info">
+                    <span>Credits</span><strong>4</strong>
+                </div>
+                <div class="subject-info">
+                    <span>Available Seats</span><strong>30</strong>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon">▦</div>
+                <h3>Data Structures</h3>
+                <div class="subject-info">
+                    <span>Credits</span><strong>4</strong>
+                </div>
+                <div class="subject-info">
+                    <span>Available Seats</span><strong>30</strong>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon">▤</div>
+                <h3>Database Management System</h3>
+                <div class="subject-info">
+                    <span>Credits</span><strong>4</strong>
+                </div>
+                <div class="subject-info">
+                    <span>Available Seats</span><strong>40</strong>
+                </div>
+            </article>
+
+            <article class="subject-card">
+                <div class="subject-icon">🌐</div>
+                <h3>Web Technology</h3>
+                <div class="subject-info">
+                    <span>Credits</span><strong>3</strong>
+                </div>
+                <div class="subject-info">
+                    <span>Available Seats</span><strong>25</strong>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

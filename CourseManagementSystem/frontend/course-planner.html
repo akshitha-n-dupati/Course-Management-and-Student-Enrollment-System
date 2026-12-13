@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Planner - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item active">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+            <p class="dsa-phase">Phase 4 &middot; Algorithmic Problem Solving (Dynamic Programming)</p>
+            <h1 class="dsa-title">Course Planner</h1>
+            <p class="dsa-subtitle">Choose the best courses for a credit limit, using dynamic programming (0/1 knapsack).</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Plan Your Courses</h2></div>
+                <p class="dsa-hint">Set the most credits a student can take and give each course a priority from 1 (low) to 10 (high). The algorithm finds the set of courses with the highest total priority that fits the limit.</p>
+                <p class="dsa-hint" style="margin:0 0 8px"><strong>Credit limit</strong> (the most credits the student can take, 1 to 60)</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="capacity" type="number" min="1" max="60" value="12" placeholder="Credit limit (1 to 60)">
+                    <button class="dsa-btn" onclick="plan()">Find Best Plan</button>
+                </div>
+                <table class="dsa-table">
+                    <thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Priority (1 to 10)</th></tr></thead>
+                    <tbody id="courseRows"><tr><td colspan="4">Loading courses...</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Best Plan</h2></div>
+                <div class="dsa-result" id="summary"></div>
+                <div class="dsa-order" id="picked"><span class="dsa-empty">Click Find Best Plan to see the result</span></div>
+                <table class="dsa-table" id="compare" style="display:none">
+                    <thead><tr><th>Method</th><th>Courses chosen</th><th>Credits used</th><th>Total priority</th></tr></thead>
+                    <tbody id="compareRows"></tbody>
+                </table>
+                <div class="dsa-stat" id="verdict"></div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>How the Table Was Filled</h2></div>
+                <p class="dsa-hint">Each cell is the best total priority using the courses down to that row, with that many credits to spend. Purple cells are the ones the answer was traced back through, and the green cell is the final answer.</p>
+                <div class="dsa-canvas" id="dpTable"><span class="dsa-empty">The table appears after you find a plan</span></div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Enroll a Student in the Plan</h2></div>
+                <p class="dsa-hint">Adds one enrollment request per chosen course to the queue on the My Enrollments page.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="student" placeholder="Student name">
+                    <button class="dsa-btn" onclick="enrollPlan()">Add Chosen Courses to Enrollment Queue</button>
+                </div>
+            </div>
+
+        </main>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fail() { show('Cannot reach the server. Is Tomcat running?', false); }
+
+    function call(url, params) {
+        return fetch(url + '?' + new URLSearchParams(params)).then(function (r) { return r.json(); });
+    }
+
+    function fmtTime(ns) {
+        if (ns < 1000) return ns + ' ns';
+        if (ns < 1000000) return (ns / 1000).toFixed(1) + ' µs';
+        return (ns / 1000000).toFixed(2) + ' ms';
+    }
+
+    var chosenNow = [];
+
+    function loadCourses() {
+        call('course', { action: 'traverse' }).then(function (d) {
+            var body = document.getElementById('courseRows');
+            if (!d.courses.length) {
+                body.innerHTML = '<tr><td colspan="4">No courses yet. Add some on the Courses page first.</td></tr>';
+                return;
+            }
+            var html = '';
+            d.courses.forEach(function (c) {
+                html += '<tr><td>' + esc(c.code) + '</td><td>' + esc(c.name) + '</td><td>' + c.credits + '</td>' +
+                        '<td><input class="dsa-input prio" data-code="' + esc(c.code) + '" type="number" min="1" max="10" value="5" style="min-width:80px;max-width:110px"></td></tr>';
+            });
+            body.innerHTML = html;
+        }).catch(fail);
+    }
+
+    function priorities() {
+        var parts = [];
+        document.querySelectorAll('input.prio').forEach(function (i) {
+            parts.push(i.getAttribute('data-code') + ':' + i.value.trim());
+        });
+        return parts.join(',');
+    }
+
+    function chips(codes, all, cls) {
+        var html = '';
+        all.forEach(function (c) {
+            var on = codes.indexOf(c.code) !== -1;
+            html += '<span class="dsa-chip ' + (on ? cls : 'dim') + '">' + esc(c.code) + '</span>';
+        });
+        return html;
+    }
+
+    function drawTable(d) {
+        var box = document.getElementById('dpTable');
+        if (!d.table) {
+            box.innerHTML = '<span class="dsa-empty">The table is shown for up to 10 courses and a limit of 30 credits.</span>';
+            return;
+        }
+        var onPath = {};
+        d.path.forEach(function (p) { onPath[p[0] + ',' + p[1]] = true; });
+        var n = d.courses.length;
+        var html = '<table class="dsa-table dp"><thead><tr><th>Courses considered</th>';
+        for (var c = 0; c <= d.capacity; c++) html += '<th>' + c + '</th>';
+        html += '</tr></thead><tbody>';
+        d.table.forEach(function (row, i) {
+            html += '<tr><td class="dp-label">' + (i === 0 ? 'none' : '+ ' + esc(d.courses[i - 1].code)) + '</td>';
+            row.forEach(function (v, c) {
+                var cls = (i === n && c === d.capacity) ? ' class="dp-final"' : (onPath[i + ',' + c] ? ' class="dp-path"' : '');
+                html += '<td' + cls + '>' + v + '</td>';
+            });
+            html += '</tr>';
+        });
+        box.innerHTML = html + '</tbody></table><p class="dsa-hint" style="margin:10px 4px 0">Column headings are the credits available (0 to ' + d.capacity + ').</p>';
+    }
+
+    function plan() {
+        call('course-planner', { capacity: val('capacity'), priorities: priorities() }).then(function (d) {
+            show(d.message, d.ok);
+            if (!d.ok) return;
+            chosenNow = d.chosen;
+            var sum = document.getElementById('summary');
+            sum.style.display = 'block';
+            sum.innerHTML = '<strong>' + d.totalCredits + '</strong> of ' + d.capacity + ' credits used &nbsp;|&nbsp; total priority <strong>' +
+                d.totalPriority + '</strong> &nbsp;|&nbsp; ' + d.cells + ' table cells filled in ' + fmtTime(d.nanos);
+            document.getElementById('picked').innerHTML = '<span class="label">Chosen:</span>' + chips(d.chosen, d.courses, 'found');
+
+            function names(codes) { return codes.length ? codes.join(', ') : 'none'; }
+            document.getElementById('compare').style.display = 'table';
+            document.getElementById('compareRows').innerHTML =
+                '<tr><td>Dynamic programming</td><td>' + esc(names(d.chosen)) + '</td><td>' + d.totalCredits + '</td><td>' + d.totalPriority + '</td></tr>' +
+                '<tr><td>Greedy (best priority per credit first)</td><td>' + esc(names(d.greedy.chosen)) + '</td><td>' + d.greedy.totalCredits + '</td><td>' + d.greedy.totalPriority + '</td></tr>';
+            document.getElementById('verdict').textContent = d.totalPriority > d.greedy.totalPriority
+                ? 'Dynamic programming found a better plan than the greedy shortcut, because it checks every combination through the table.'
+                : 'Both methods found the same total priority this time. Try other priorities or limits to see where greedy falls short.';
+            drawTable(d);
+        }).catch(fail);
+    }
+
+    function enrollPlan() {
+        var student = val('student');
+        if (!chosenNow.length) { show('Find a plan with at least one course first.', false); return; }
+        if (!student) { show('Enter the student name.', false); return; }
+        var done = 0, chain = Promise.resolve();
+        chosenNow.forEach(function (code) {
+            chain = chain.then(function () {
+                return call('enrollment', { action: 'enqueue', student: student, code: code }).then(function (d) { if (d.ok) done++; });
+            });
+        });
+        chain.then(function () {
+            show('Added ' + done + ' enrollment request(s) for ' + student + '. Open My Enrollments to see them in the queue.', done > 0);
+        }).catch(fail);
+    }
+
+    loadCourses();
+
+</script>
+</body>
+
+</html>

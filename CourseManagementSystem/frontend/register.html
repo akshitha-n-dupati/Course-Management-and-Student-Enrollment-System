@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="auth-page">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <header class="auth-topbar">
+
+        <div class="auth-logo">
+
+            <span class="auth-logo-icon">
+                🎓
+            </span>
+
+            <span>
+                Course Management <b>System</b>
+            </span>
+
+        </div>
+
+
+        <nav class="auth-nav">
+
+            <a href="login.html">
+                Home
+            </a>
+
+            <a href="#">
+                About
+            </a>
+
+            <a href="#">
+                Contact
+            </a>
+
+            <a
+                href="register.html"
+                class="auth-nav-button active-button">
+                Register
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="register-main">
+
+
+        <!-- ================= LEFT SECTION ================= -->
+
+        <section class="register-intro">
+
+            <h1>
+                Join Our Learning<br>
+                <span>Community</span>
+            </h1>
+
+
+            <p>
+                Create your account and take the first step
+                towards a better future.
+            </p>
+
+
+            <div class="register-benefits">
+
+
+                <div class="register-benefit">
+
+                    <div class="benefit-circle">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Access all courses
+                        </h3>
+
+                        <p>
+                            Explore a wide range of subjects
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="register-benefit">
+
+                    <div class="benefit-circle">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Expert learning
+                        </h3>
+
+                        <p>
+                            Learn and improve your skills
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="register-benefit">
+
+                    <div class="benefit-circle">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Track your progress
+                        </h3>
+
+                        <p>
+                            Keep your academic journey organized
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REGISTER CARD ================= -->
+
+        <section class="register-card">
+
+
+            <div class="register-heading">
+
+                <h2>
+                    Create Your Account
+                </h2>
+
+                <p>
+                    Fill in the details to get started
+                </p>
+
+            </div>
+
+
+            <!-- IMPORTANT:
+                 This connects to RegisterServlet -->
+
+            <form
+                action="register"
+                method="post">
+
+
+                <!-- NAME -->
+
+                <div class="register-field">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <div class="register-input">
+
+                        <span>
+                            ♙
+                        </span>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="register-field">
+
+                    <label for="register-email">
+                        Email Address
+                    </label>
+
+                    <div class="register-input">
+
+                        <span>
+                            ✉
+                        </span>
+
+                        <input
+                            type="email"
+                            id="register-email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="register-field">
+
+                    <label for="register-password">
+                        Password
+                    </label>
+
+                    <div class="register-input">
+
+                        <span>
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="register-password"
+                            name="password"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="register-field">
+
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
+
+                    <div class="register-input">
+
+                        <span>
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="register-field">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <div class="register-input">
+
+                        <span>
+                            ▣
+                        </span>
+
+                        <select
+                            id="department"
+                            name="department"
+                            required>
+
+                            <option value="">
+                                Select Department
+                            </option>
+
+                            <option value="MCA">
+                                MCA
+                            </option>
+
+                            <option value="BCA">
+                                BCA
+                            </option>
+
+                            <option value="MSc">
+                                MSc
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEMESTER -->
+
+                <div class="register-field">
+
+                    <label for="semester">
+                        Semester
+                    </label>
+
+                    <div class="register-input">
+
+                        <span>
+                            ◫
+                        </span>
+
+                        <select
+                            id="semester"
+                            name="semester"
+                            required>
+
+                            <option value="">
+                                Select Semester
+                            </option>
+
+                            <option value="1">
+                                Semester 1
+                            </option>
+
+                            <option value="2">
+                                Semester 2
+                            </option>
+
+                            <option value="3">
+                                Semester 3
+                            </option>
+
+                            <option value="4">
+                                Semester 4
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+                    type="submit"
+                    class="auth-submit register-submit">
+
+                    Create Account
+
+                </button>
+
+
+            </form>
+
+
+            <p class="auth-bottom-text register-login">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </p>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="auth-footer">
+
+        <span>
+            © 2026 Course Management System
+        </span>
+
+        <span>
+            Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed
+        </span>
+
+    </footer>
+
+
+</body>
+
+</html>

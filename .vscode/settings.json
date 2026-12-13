@@ -1,0 +1,9 @@
+{
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx4G -Xms100m -Xlog:disable",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\Users\\SPURGE\\Downloads\\apache-tomcat-10.1.59-windows-x64\\apache-tomcat-10.1.59\\lib\\servlet-api.jar",
+        "c:\\Users\\SPURGE\\Downloads\\apache-tomcat-10.1.59-windows-x64\\apache-tomcat-10.1.59\\webapps\\CourseManagementSystem\\WEB-INF\\lib\\mysql-connector-j-26.7.0.jar",
+        "c:\\Users\\SPURGE\\Downloads\\apache-tomcat-10.1.59-windows-x64\\apache-tomcat-10.1.59\\webapps\\CourseManagementSystem\\WEB-INF\\lib\\servlet-api.jar"
+    ]
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sort Courses - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item active">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+            <p class="dsa-phase">Phase 3 &middot; Searching and Sorting Operations</p>
+            <h1 class="dsa-title">Sort Courses</h1>
+            <p class="dsa-subtitle">Insertion sort and merge sort on the courses you added on the Courses page.</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Sort (Insertion Sort and Merge Sort)</h2></div>
+                <p class="dsa-hint">Choose what to sort by, then pick an algorithm. Your real course list is not changed, only this view.</p>
+                <div class="dsa-form-row">
+                    <select class="dsa-input" id="field">
+                        <option value="code">Sort by course code (A to Z)</option>
+                        <option value="name">Sort by course name (A to Z)</option>
+                        <option value="credits">Sort by credits (low to high)</option>
+                    </select>
+                    <button class="dsa-btn" onclick="runSort('insertion')">Insertion Sort</button>
+                    <button class="dsa-btn" onclick="runSort('merge')">Merge Sort</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Before and After</h2></div>
+                <div class="dsa-result" id="stat"></div>
+                <div class="dsa-two-col">
+                    <div>
+                        <h3 class="dsa-col-title">Before <span>(order on the Courses page)</span></h3>
+                        <table class="dsa-table">
+                            <thead><tr><th>#</th><th>Code</th><th>Name</th><th>Credits</th></tr></thead>
+                            <tbody id="before"><tr><td colspan="4">No courses yet.</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 class="dsa-col-title">After <span>(sorted)</span></h3>
+                        <table class="dsa-table">
+                            <thead><tr><th>#</th><th>Code</th><th>Name</th><th>Credits</th></tr></thead>
+                            <tbody id="after"><tr><td colspan="4">Run a sort to see the result.</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fail() { show('Cannot reach the server. Is Tomcat running?', false); }
+
+    function call(url, params) {
+        return fetch(url + '?' + new URLSearchParams(params)).then(function (r) { return r.json(); });
+    }
+
+    function fmtTime(ns) {
+        if (ns < 1000) return ns + ' ns';
+        if (ns < 1000000) return (ns / 1000).toFixed(1) + ' µs';
+        return (ns / 1000000).toFixed(2) + ' ms';
+    }
+
+    function rows(id, list) {
+        var body = document.getElementById(id);
+        if (!list.length) { body.innerHTML = '<tr><td colspan="4">No courses yet.</td></tr>'; return; }
+        var html = '';
+        list.forEach(function (c, i) {
+            html += '<tr><td>' + (i + 1) + '</td><td>' + esc(c.code) + '</td><td>' + esc(c.name) + '</td><td>' + c.credits + '</td></tr>';
+        });
+        body.innerHTML = html;
+    }
+
+    function runSort(algo) {
+        call('sort', { algo: algo, field: document.getElementById('field').value }).then(function (d) {
+            show(d.message, d.ok);
+            rows('before', d.before);
+            rows('after', d.after);
+            var stat = document.getElementById('stat');
+            stat.style.display = d.ok ? 'block' : 'none';
+            if (d.ok) {
+                stat.textContent = (algo === 'insertion' ? 'Insertion sort' : 'Merge sort') +
+                    '   |   by ' + d.field + '   |   comparisons: ' + d.comparisons + '   |   moves: ' + d.moves +
+                    '   |   time: ' + fmtTime(d.nanos);
+            }
+        }).catch(fail);
+    }
+
+    call('sort', { algo: 'view', field: 'code' }).then(function (d) { rows('before', d.before); }).catch(function () {});
+
+</script>
+</body>
+
+</html>

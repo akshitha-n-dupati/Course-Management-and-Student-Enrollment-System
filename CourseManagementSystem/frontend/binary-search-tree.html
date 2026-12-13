@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Binary Search Tree - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item active">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+            <p class="dsa-phase">Phase 2 &middot; Hierarchical and Graph Structures</p>
+            <h1 class="dsa-title">Binary Search Tree</h1>
+            <p class="dsa-subtitle">Courses ordered by course code for fast searching.</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Insert (Binary Search Tree)</h2></div>
+                <p class="dsa-hint">Smaller course codes go to the left, larger codes go to the right.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="code" placeholder="Course code (e.g. CS101)">
+                    <input class="dsa-input" id="name" placeholder="Course name">
+                    <input class="dsa-input" id="credits" type="number" min="1" placeholder="Credits">
+                    <button class="dsa-btn" onclick="insertCourse()">Insert</button>
+                </div>
+                <div class="dsa-btn-row">
+                    <button class="dsa-btn secondary" onclick="loadFromCourses()">Load all from Courses page</button>
+                    <button class="dsa-btn secondary" onclick="clearTree()">Clear</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Search (Efficient Data Access)</h2></div>
+                <p class="dsa-hint">The search walks down one path only. The nodes it checks are highlighted in the tree below.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="searchCode" placeholder="Course code to search">
+                    <button class="dsa-btn" onclick="searchCourse()">Search</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Binary Search Tree View</h2></div>
+                <p class="dsa-hint">Highlighted circles show the path taken by the last search.</p>
+                <div class="dsa-stat" id="stat">Courses in tree: 0   |   Height: 0</div>
+                <div class="dsa-canvas" id="tree"><span class="dsa-empty">Tree is empty</span></div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Tree Traversals (Inorder, Preorder, Postorder)</h2></div>
+                <p class="dsa-hint">Inorder on a binary search tree gives the courses sorted by code.</p>
+                <div class="dsa-btn-row" style="margin-top:0">
+                    <button class="dsa-btn" onclick="traverse('inorder')">Inorder (Left, Root, Right)</button>
+                    <button class="dsa-btn" onclick="traverse('preorder')">Preorder (Root, Left, Right)</button>
+                    <button class="dsa-btn" onclick="traverse('postorder')">Postorder (Left, Right, Root)</button>
+                </div>
+                <div class="dsa-order" id="order" style="display:none"></div>
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fail() { show('Cannot reach the server. Is Tomcat running?', false); }
+
+    function call(params) {
+        return fetch('binary-search-tree?' + new URLSearchParams(params)).then(function (r) { return r.json(); });
+    }
+
+    /* ---------- drawing the tree as SVG ---------- */
+
+    function drawTree(tree, hits) {
+        var box = document.getElementById('tree');
+        if (!tree) {
+            box.innerHTML = '<span class="dsa-empty">Tree is empty</span>';
+            return;
+        }
+        var nodes = [], edges = [], next = 0, maxDepth = 0;
+
+        function layout(n, depth) {
+            if (!n) return null;
+            var left = layout(n.left, depth + 1);
+            var me = { code: n.code, depth: depth, x: next++ };
+            nodes.push(me);
+            var right = layout(n.right, depth + 1);
+            if (left) edges.push([me, left]);
+            if (right) edges.push([me, right]);
+            if (depth > maxDepth) maxDepth = depth;
+            return me;
+        }
+        layout(tree, 0);
+
+        var GX = 62, GY = 74, PAD = 34;
+        function px(n) { return PAD + n.x * GX; }
+        function py(n) { return PAD + n.depth * GY; }
+        var w = PAD * 2 + (next - 1) * GX;
+        var h = PAD * 2 + maxDepth * GY;
+
+        var svg = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+        edges.forEach(function (e) {
+            svg += '<line class="tree-edge" x1="' + px(e[0]) + '" y1="' + py(e[0]) +
+                   '" x2="' + px(e[1]) + '" y2="' + py(e[1]) + '"/>';
+        });
+        nodes.forEach(function (n) {
+            var hit = hits && hits.indexOf(n.code) !== -1;
+            svg += '<circle class="tree-node' + (hit ? ' hit' : '') + '" cx="' + px(n) + '" cy="' + py(n) + '" r="25"/>';
+            svg += '<text class="tree-text' + (hit ? ' hit' : '') + '" x="' + px(n) + '" y="' + py(n) +
+                   '" style="font-size:' + (n.code.length > 5 ? 9 : 11) + 'px">' + esc(n.code) + '</text>';
+        });
+        box.innerHTML = svg + '</svg>';
+    }
+
+    function render(d) {
+        drawTree(d.tree, d.path || []);
+        document.getElementById('stat').textContent = 'Courses in tree: ' + d.size + '   |   Height: ' + d.height;
+    }
+
+    function showOrder(d) {
+        var box = document.getElementById('order');
+        var names = { inorder: 'Inorder', preorder: 'Preorder', postorder: 'Postorder' };
+        box.style.display = 'flex';
+        box.innerHTML = '<span class="label">' + names[d.orderType] + ':</span>';
+        if (!d.order.length) {
+            box.innerHTML += '<span class="dsa-empty">nothing to traverse yet</span>';
+            return;
+        }
+        d.order.forEach(function (c, i) {
+            if (i > 0) box.innerHTML += '<span class="dsa-arrow">→</span>';
+            box.innerHTML += '<span class="dsa-chip">' + esc(c) + '</span>';
+        });
+    }
+
+    function hideOrder() { document.getElementById('order').style.display = 'none'; }
+
+    /* ---------- actions ---------- */
+
+    function clearTree() {
+        call({ action: 'clear' }).then(function (d) {
+            show(d.message, d.ok);
+            render(d);
+            hideOrder();
+        }).catch(fail);
+    }
+
+    function insertCourse() {
+        call({ action: 'insert', code: val('code'), name: val('name'), credits: val('credits') }).then(function (d) {
+            show(d.message, d.ok);
+            render(d);
+            if (d.ok) {
+                hideOrder();
+                ['code', 'name', 'credits'].forEach(function (id) { document.getElementById(id).value = ''; });
+            }
+        }).catch(fail);
+    }
+
+    function traverse(type) {
+        call({ action: 'traverse', type: type }).then(function (d) {
+            show(d.message, d.ok);
+            render(d);
+            if (d.ok) showOrder(d);
+        }).catch(fail);
+    }
+
+    /* copies every course from the Courses page (linked list) into this tree */
+    function loadFromCourses() {
+        fetch('course?action=traverse').then(function (r) { return r.json(); }).then(function (c) {
+            var list = c.courses;
+            if (!list.length) {
+                show('No courses on the Courses page yet. Add some there first.', false);
+                return;
+            }
+            var i = 0, added = 0, last = null;
+            (function next() {
+                if (i >= list.length) {
+                    show('Loaded ' + added + ' new course(s) from the Courses page (' + list.length + ' on that page).', true);
+                    render(last);
+                    hideOrder();
+                    return;
+                }
+                var course = list[i++];
+                call({ action: 'insert', code: course.code, name: course.name, credits: course.credits })
+                    .then(function (d) { if (d.ok) added++; last = d; next(); })
+                    .catch(fail);
+            })();
+        }).catch(fail);
+    }
+
+    function searchCourse() {
+        call({ action: 'search', code: val('searchCode') }).then(function (d) {
+            show(d.message, d.ok);
+            render(d);
+        }).catch(fail);
+    }
+
+    call({ action: 'view' }).then(function (d) { show(d.message, true); render(d); }).catch(fail);
+</script>
+</body>
+
+</html>

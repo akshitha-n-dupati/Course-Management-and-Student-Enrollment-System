@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courses - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item active">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+
+            <p class="dsa-phase">Phase 1 &middot; Linear Data Structures</p>
+            <h1 class="dsa-title">Courses</h1>
+            <p class="dsa-subtitle">Course records stored in a singly linked list.</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Insert (Linked List)</h2></div>
+                <p class="dsa-hint">Adds a new course node at the end of the linked list.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="code" placeholder="Course code (e.g. CS101)">
+                    <input class="dsa-input" id="name" placeholder="Course name">
+                    <input class="dsa-input" id="credits" type="number" min="1" placeholder="Credits">
+                    <button class="dsa-btn" onclick="insertCourse()">Insert</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Delete / Search (Linked List)</h2></div>
+                <p class="dsa-hint">Type a course code, then delete that node or search the list for it.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="target" placeholder="Course code to delete or search">
+                    <button class="dsa-btn danger" onclick="send({action:'delete', code: val('target')})">Delete</button>
+                    <button class="dsa-btn secondary" onclick="send({action:'search', code: val('target')})">Search</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading">
+                    <h2>Traverse (Linked List)</h2>
+                    <button class="dsa-btn secondary" onclick="send({action:'traverse'})">Traverse / View All</button>
+                </div>
+                <p class="dsa-hint">Visits every node from head to end.</p>
+                <div class="dsa-chain" id="chain"></div>
+                <table class="dsa-table">
+                    <thead><tr><th>#</th><th>Code</th><th>Name</th><th>Credits</th></tr></thead>
+                    <tbody id="rows"><tr><td colspan="4">No courses yet.</td></tr></tbody>
+                </table>
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function render(courses) {
+        var body = document.getElementById('rows');
+        var chain = document.getElementById('chain');
+        body.innerHTML = '';
+        chain.innerHTML = '';
+
+        if (!courses.length) {
+            body.innerHTML = '<tr><td colspan="4">No courses yet.</td></tr>';
+        }
+
+        courses.forEach(function (c, i) {
+            var tr = document.createElement('tr');
+            [i + 1, c.code, c.name, c.credits].forEach(function (v) {
+                var td = document.createElement('td');
+                td.textContent = v;
+                tr.appendChild(td);
+            });
+            body.appendChild(tr);
+
+            var node = document.createElement('span');
+            node.className = 'dsa-node';
+            node.textContent = c.code;
+            chain.appendChild(node);
+            chain.appendChild(document.createTextNode('\u2192'));
+        });
+
+        var end = document.createElement('span');
+        end.className = 'dsa-node null';
+        end.textContent = 'NULL';
+        chain.appendChild(end);
+    }
+
+    function send(params) {
+        fetch('course?' + new URLSearchParams(params))
+            .then(function (r) { return r.json(); })
+            .then(function (d) { show(d.message, d.ok); render(d.courses); })
+            .catch(function () { show('Cannot reach the server. Is Tomcat running?', false); });
+    }
+
+    function insertCourse() {
+        send({ action: 'insert', code: val('code'), name: val('name'), credits: val('credits') });
+        ['code', 'name', 'credits'].forEach(function (id) { document.getElementById(id).value = ''; });
+    }
+
+    send({ action: 'traverse' });
+</script>
+</body>
+
+</html>

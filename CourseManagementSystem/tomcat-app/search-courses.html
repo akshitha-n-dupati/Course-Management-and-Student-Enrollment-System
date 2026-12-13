@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Courses - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item active">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+            <p class="dsa-phase">Phase 3 &middot; Searching and Sorting Operations</p>
+            <h1 class="dsa-title">Search Courses</h1>
+            <p class="dsa-subtitle">Linear search and binary search on the courses you added on the Courses page.</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Search (Linear Search and Binary Search)</h2></div>
+                <p class="dsa-hint">Linear search checks the courses one by one. Binary search first sorts the courses by code (merge sort), then keeps cutting the list in half.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="code" placeholder="Course code to search (e.g. CS201)">
+                    <button class="dsa-btn" onclick="runSearch('linear')">Linear Search</button>
+                    <button class="dsa-btn" onclick="runSearch('binary')">Binary Search</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>How the Search Ran</h2></div>
+                <p class="dsa-hint">Highlighted courses were checked by the algorithm. The green one is the course it found. Grey courses were never looked at.</p>
+                <div class="dsa-stat" id="stat">Run a search to see the steps.</div>
+                <div class="dsa-order" id="steps"><span class="dsa-empty">Nothing searched yet</span></div>
+                <div class="dsa-result" id="found"></div>
+            </div>
+
+        </main>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fail() { show('Cannot reach the server. Is Tomcat running?', false); }
+
+    function call(url, params) {
+        return fetch(url + '?' + new URLSearchParams(params)).then(function (r) { return r.json(); });
+    }
+
+    function fmtTime(ns) {
+        if (ns < 1000) return ns + ' ns';
+        if (ns < 1000000) return (ns / 1000).toFixed(1) + ' µs';
+        return (ns / 1000000).toFixed(2) + ' ms';
+    }
+
+    function runSearch(algo) {
+        var code = val('code');
+        call('search', { algo: algo, code: code }).then(function (d) {
+            show(d.message, d.ok);
+            var steps = document.getElementById('steps');
+            var found = document.getElementById('found');
+            if (!d.listed || !d.listed.length) {
+                steps.innerHTML = '<span class="dsa-empty">No courses to search</span>';
+                found.style.display = 'none';
+                return;
+            }
+            var label = algo === 'linear' ? 'Linear search' : 'Binary search (list sorted by code first)';
+            document.getElementById('stat').textContent = label + '   |   comparisons: ' + d.comparisons +
+                '   |   courses: ' + d.total + '   |   time: ' + fmtTime(d.nanos);
+            var html = '';
+            d.listed.forEach(function (c, i) {
+                var hit = d.checked.indexOf(c) !== -1;
+                var isFound = d.found && d.course && d.course.code.toLowerCase() === c.toLowerCase();
+                html += '<span class="dsa-chip ' + (isFound ? 'found' : (hit ? 'hit' : 'dim')) + '">' + esc(c) + '</span>';
+            });
+            steps.innerHTML = html;
+            if (d.found) {
+                found.style.display = 'block';
+                found.innerHTML = '<strong>' + esc(d.course.code) + '</strong> &mdash; ' + esc(d.course.name) + ' (' + d.course.credits + ' credits)';
+            } else {
+                found.style.display = 'none';
+            }
+        }).catch(fail);
+    }
+
+</script>
+</body>
+
+</html>

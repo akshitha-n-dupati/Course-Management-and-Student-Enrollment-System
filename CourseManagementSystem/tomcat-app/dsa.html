@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Demonstrations - Course Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #243047;
+        }
+
+        header {
+            background: #243b70;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        header h1 {
+            margin: 0 0 7px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dbe5ff;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 7%;
+            border-bottom: 1px solid #e1e5ee;
+        }
+
+        nav a {
+            color: #243b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .phase {
+            margin-bottom: 30px;
+        }
+
+        .phase h2 {
+            color: #243b70;
+            margin-bottom: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e0e5ef;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 14px #1725540b;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #243b70;
+        }
+
+        .card p {
+            color: #647087;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+
+        button {
+            background: #3157a4;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #203e7e;
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #f0f4ff;
+            color: #243b70;
+            min-height: 42px;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #68748a;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DSA Demonstrations</h1>
+    <p>Course Management and Student Enrollment System</p>
+</header>
+
+<nav>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</nav>
+
+<main>
+
+    <section class="phase">
+        <h2>Phase 1 — Linear Data Structures</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Linked List</h3>
+                <p>Demonstrate storing student names in sequence.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation"
+                           value="linkedlist">
+                    <button type="submit">Run Linked List</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Stack</h3>
+                <p>Demonstrate the Last In, First Out (LIFO) principle.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation" value="stack">
+                    <button type="submit">Run Stack</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Queue</h3>
+                <p>Demonstrate the First In, First Out (FIFO) principle.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation" value="queue">
+                    <button type="submit">Run Queue</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="phase">
+        <h2>Phase 2 — Hierarchical and Graph Structures</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Binary Tree</h3>
+                <p>Display student IDs arranged in a binary tree.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation" value="tree">
+                    <button type="submit">Build Binary Tree</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Tree Traversals</h3>
+                <p>Perform inorder, preorder and postorder traversals.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation"
+                           value="traversals">
+                    <button type="submit">Run Traversals</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Binary Search Tree</h3>
+                <p>Insert student IDs and search for a particular ID.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation" value="bst">
+                    <button type="submit">Run BST</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Graph Representation</h3>
+                <p>Display course connections using an adjacency list.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation" value="graph">
+                    <button type="submit">Show Graph</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Breadth-First Search</h3>
+                <p>Visit connected graph vertices level by level.</p>
+                <form action="dsa" method="get">
+                    <input type="hidden" name="operation" value="bfs">
+                    <button type="submit">Run BFS</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Course Management and Student Enrollment System
+</footer>
+
+</body>
+</html>

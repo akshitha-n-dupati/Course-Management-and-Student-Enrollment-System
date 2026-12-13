@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Graph - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item active">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+
+            <p class="dsa-phase">Phase 2 &middot; Hierarchical and Graph Structures</p>
+            <h1 class="dsa-title">Course Graph</h1>
+            <p class="dsa-subtitle">Course prerequisites stored as a graph (adjacency list), traversed with BFS. An arrow A &rarr; B means A must be taken before B.</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Add Prerequisite (Graph Edge)</h2></div>
+                <p class="dsa-hint">Both courses must already exist on the Courses page.</p>
+                <div class="dsa-two-inputs">
+                    <input class="dsa-input" id="from" placeholder="Prerequisite course (e.g. CS101)">
+                    <input class="dsa-input" id="to" placeholder="Course that needs it (e.g. CS201)">
+                    <button class="dsa-btn" onclick="addEdge()">Add Prerequisite</button>
+                </div>
+                <div class="dsa-btn-row">
+                    <button class="dsa-btn secondary" onclick="addAllCourses()">Add all courses as nodes</button>
+                    <button class="dsa-btn secondary" onclick="api({action:'clear'})">Clear graph</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Graph Representation (Adjacency List)</h2></div>
+                <p class="dsa-hint">Each course lists the courses it unlocks.</p>
+                <div class="dsa-stat" id="stat">Courses: 0 | Prerequisites: 0</div>
+                <table class="dsa-table">
+                    <thead><tr><th>Course</th><th>Unlocks (adjacency list)</th></tr></thead>
+                    <tbody id="adj"><tr><td colspan="2">Graph is empty.</td></tr></tbody>
+                </table>
+                <div class="dsa-canvas" id="graphBox"><span class="dsa-empty">Graph is empty</span></div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>BFS Traversal (Learning Path)</h2></div>
+                <p class="dsa-hint">Breadth-first search from a course: itself first, then everything it unlocks directly, then the next level, and so on.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="start" placeholder="Start course (e.g. CS101)">
+                    <button class="dsa-btn" onclick="runBfs()">Run BFS</button>
+                </div>
+                <div class="dsa-order" id="order" style="display:none"></div>
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fail() { show('Cannot reach the server. Is Tomcat running?', false); }
+
+    function call(params) {
+        return fetch('graph?' + new URLSearchParams(params)).then(function (r) { return r.json(); });
+    }
+
+    /* ---------- adjacency list table ---------- */
+
+    function renderTable(adj) {
+        var body = document.getElementById('adj');
+        body.innerHTML = '';
+        if (!adj.length) {
+            body.innerHTML = '<tr><td colspan="2">Graph is empty.</td></tr>';
+            return;
+        }
+        adj.forEach(function (v) {
+            var tr = document.createElement('tr');
+            var html = '<td><strong>' + esc(v.code) + '</strong></td><td><div class="dsa-neighbors">';
+            if (!v.next.length) {
+                html += '<span class="dsa-empty">none (NULL)</span>';
+            } else {
+                v.next.forEach(function (n, i) {
+                    if (i > 0) html += '<span class="dsa-arrow">\u2192</span>';
+                    html += '<span class="dsa-chip">' + esc(n) + '</span>';
+                });
+                html += '<span class="dsa-arrow">\u2192</span><span class="dsa-empty">NULL</span>';
+            }
+            tr.innerHTML = html + '</div></td>';
+            body.appendChild(tr);
+        });
+    }
+
+    /* ---------- drawing the graph as SVG (vertices on a circle) ---------- */
+
+    function drawGraph(adj, order) {
+        var box = document.getElementById('graphBox');
+        if (!adj.length) {
+            box.innerHTML = '<span class="dsa-empty">Graph is empty</span>';
+            return;
+        }
+        var W = 560, H = 420, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 50, r = 25;
+        var pos = {}, rank = {};
+        adj.forEach(function (v, i) {
+            var a = (2 * Math.PI * i) / adj.length - Math.PI / 2;
+            pos[v.code] = adj.length === 1 ? { x: cx, y: cy } : { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+        });
+        (order || []).forEach(function (c, i) { rank[c] = i + 1; });
+
+        var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">' +
+            '<path d="M0 0 L10 5 L0 10 z" fill="#9a86e8"/></marker></defs>';
+
+        adj.forEach(function (v) {
+            v.next.forEach(function (to) {
+                var p = pos[v.code], q = pos[to];
+                var dx = q.x - p.x, dy = q.y - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+                var ux = dx / len, uy = dy / len;
+                var sx = p.x + ux * r, sy = p.y + uy * r;
+                var ex = q.x - ux * (r + 5), ey = q.y - uy * (r + 5);
+                var mx = (sx + ex) / 2 - uy * 16, my = (sy + ey) / 2 + ux * 16;
+                svg += '<path class="tree-edge" d="M' + sx + ' ' + sy + ' Q' + mx + ' ' + my + ' ' + ex + ' ' + ey +
+                       '" marker-end="url(#arrow)"/>';
+            });
+        });
+
+        adj.forEach(function (v) {
+            var p = pos[v.code], hit = rank[v.code] !== undefined;
+            svg += '<circle class="tree-node' + (hit ? ' hit' : '') + '" cx="' + p.x + '" cy="' + p.y + '" r="' + r + '"/>';
+            svg += '<text class="tree-text' + (hit ? ' hit' : '') + '" x="' + p.x + '" y="' + p.y +
+                   '" style="font-size:' + (v.code.length > 5 ? 9 : 11) + 'px">' + esc(v.code) + '</text>';
+            if (hit) {
+                svg += '<circle class="tree-badge" cx="' + (p.x + 20) + '" cy="' + (p.y - 20) + '" r="9"/>' +
+                       '<text class="tree-badge-text" x="' + (p.x + 20) + '" y="' + (p.y - 20) + '">' + rank[v.code] + '</text>';
+            }
+        });
+        box.innerHTML = svg + '</svg>';
+    }
+
+    function render(d, order) {
+        document.getElementById('stat').textContent = 'Courses: ' + d.vertices + ' | Prerequisites: ' + d.edges;
+        renderTable(d.adjacency);
+        drawGraph(d.adjacency, order);
+    }
+
+    function hideOrder() { document.getElementById('order').style.display = 'none'; }
+
+    /* ---------- actions ---------- */
+
+    function api(params) {
+        call(params).then(function (d) {
+            show(d.message, d.ok);
+            render(d, []);
+            hideOrder();
+        }).catch(fail);
+    }
+
+    function addEdge() {
+        call({ action: 'addPrerequisite', from: val('from'), to: val('to') }).then(function (d) {
+            show(d.message, d.ok);
+            render(d, []);
+            if (d.ok) {
+                hideOrder();
+                document.getElementById('from').value = '';
+                document.getElementById('to').value = '';
+            }
+        }).catch(fail);
+    }
+
+    function addAllCourses() {
+        fetch('course?action=traverse').then(function (r) { return r.json(); }).then(function (c) {
+            var list = c.courses;
+            if (!list.length) {
+                show('No courses on the Courses page yet. Add some there first.', false);
+                return;
+            }
+            var i = 0, added = 0, last = null;
+            (function next() {
+                if (i >= list.length) {
+                    show('Added ' + added + ' new course(s) to the graph.', true);
+                    render(last, []);
+                    hideOrder();
+                    return;
+                }
+                call({ action: 'addCourse', code: list[i++].code })
+                    .then(function (d) { if (d.ok) added++; last = d; next(); })
+                    .catch(fail);
+            })();
+        }).catch(fail);
+    }
+
+    function runBfs() {
+        call({ action: 'bfs', start: val('start') }).then(function (d) {
+            show(d.message, d.ok);
+            render(d, d.order);
+            var box = document.getElementById('order');
+            if (!d.ok) { box.style.display = 'none'; return; }
+            box.style.display = 'flex';
+            box.innerHTML = '<span class="label">BFS order:</span>';
+            d.order.forEach(function (code, i) {
+                if (i > 0) box.innerHTML += '<span class="dsa-arrow">\u2192</span>';
+                box.innerHTML += '<span class="dsa-chip">' + esc(code) + '</span>';
+            });
+        }).catch(fail);
+    }
+
+    call({ action: 'view' }).then(function (d) { show(d.message, true); render(d, []); }).catch(fail);
+</script>
+</body>
+
+</html>

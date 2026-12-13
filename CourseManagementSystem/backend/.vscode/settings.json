@@ -1,0 +1,6 @@
+   {
+     "java.project.referencedLibraries": [
+       "C:/Users/SPURGE/Downloads/apache-tomcat-10.1.59-windows-x64/apache-tomcat-10.1.59/lib/servlet-api.jar",
+       "C:/Users/SPURGE/Downloads/apache-tomcat-10.1.59-windows-x64/apache-tomcat-10.1.59/webapps/CourseManagementSystem/WEB-INF/lib/*.jar"
+     ]
+   }

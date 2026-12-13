@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Performance Comparison - Course Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-topbar">
+
+        <div class="dashboard-logo">
+            <span class="logo-icon">🎓</span>
+            <span>Course Management <b>System</b></span>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="notification">
+                🔔
+                <span class="notification-count">3</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="sidebar-item">
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+            </a>
+
+            <a href="subjects.html" class="sidebar-item">
+                <span class="menu-icon">📚</span>
+                <span>Subjects</span>
+            </a>
+
+            <a href="study-materials.html" class="sidebar-item">
+                <span class="menu-icon">📖</span>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="students" class="sidebar-item">
+                <span class="menu-icon">♙</span>
+                <span>Students</span>
+            </a>
+
+            <a href="enrollments.html" class="sidebar-item">
+                <span class="menu-icon">▣</span>
+                <span>My Enrollments</span>
+            </a>
+
+            <a href="binary-tree.html" class="sidebar-item">
+                <span class="menu-icon">🌳</span>
+                <span>Binary Tree</span>
+            </a>
+
+            <a href="binary-search-tree.html" class="sidebar-item">
+                <span class="menu-icon">🔎</span>
+                <span>Binary Search Tree</span>
+            </a>
+
+            <a href="course-graph.html" class="sidebar-item">
+                <span class="menu-icon">🔗</span>
+                <span>Course Graph</span>
+            </a>
+
+            <a href="search-courses.html" class="sidebar-item">
+                <span class="menu-icon">🔍</span>
+                <span>Search Courses</span>
+            </a>
+
+            <a href="sort-courses.html" class="sidebar-item">
+                <span class="menu-icon">↕</span>
+                <span>Sort Courses</span>
+            </a>
+
+            <a href="performance-comparison.html" class="sidebar-item active">
+                <span class="menu-icon">⏱</span>
+                <span>Performance Comparison</span>
+            </a>
+
+            <a href="course-planner.html" class="sidebar-item">
+                <span class="menu-icon">🎯</span>
+                <span>Course Planner</span>
+            </a>
+
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="login.html" class="sidebar-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="graduation-art">🎓</div>
+                <p>Better Learning</p>
+                <strong>Brighter Future</strong>
+                <div class="small-line"></div>
+            </div>
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <main class="dashboard-main">
+            <p class="dsa-phase">Phase 3 &middot; Searching and Sorting Operations</p>
+            <h1 class="dsa-title">Performance Comparison</h1>
+            <p class="dsa-subtitle">Compare the algorithms on the same data: how much work does each one do?</p>
+
+            <div id="msg" class="dsa-msg"></div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Run the Comparison</h2></div>
+                <p class="dsa-hint">The server makes this many scrambled sample courses and runs every algorithm on them. Try a small number and then a big one.</p>
+                <div class="dsa-form-row">
+                    <input class="dsa-input" id="n" type="number" min="10" max="10000" value="1000" placeholder="Number of courses (10 to 10000)">
+                    <button class="dsa-btn" onclick="run()">Compare</button>
+                </div>
+                <div class="dsa-btn-row">
+                    <button class="dsa-btn secondary" onclick="quick(100)">100 courses</button>
+                    <button class="dsa-btn secondary" onclick="quick(1000)">1,000 courses</button>
+                    <button class="dsa-btn secondary" onclick="quick(5000)">5,000 courses</button>
+                    <button class="dsa-btn secondary" onclick="quick(10000)">10,000 courses</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Sorting: Insertion Sort vs Merge Sort</h2></div>
+                <div id="sortBars"><span class="dsa-empty">Run the comparison to see the results.</span></div>
+                <div class="dsa-result" id="sortNote"></div>
+            </div>
+
+            <div class="dashboard-box dsa-section">
+                <div class="box-heading"><h2>Searching: Linear Search vs Binary Search</h2></div>
+                <div id="searchBars"><span class="dsa-empty">Run the comparison to see the results.</span></div>
+                <div class="dsa-result" id="searchNote"></div>
+            </div>
+
+        </main>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="dashboard-footer">
+        <span>© 2026 Course Management System. All rights reserved.</span>
+        <span>Learn&nbsp; | &nbsp;Grow&nbsp; | &nbsp;Succeed</span>
+    </footer>
+
+<script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function show(text, ok) {
+        var m = document.getElementById('msg');
+        m.textContent = text;
+        m.className = 'dsa-msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function esc(t) {
+        return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fail() { show('Cannot reach the server. Is Tomcat running?', false); }
+
+    function call(url, params) {
+        return fetch(url + '?' + new URLSearchParams(params)).then(function (r) { return r.json(); });
+    }
+
+    function fmtTime(ns) {
+        if (ns < 1000) return ns + ' ns';
+        if (ns < 1000000) return (ns / 1000).toFixed(1) + ' µs';
+        return (ns / 1000000).toFixed(2) + ' ms';
+    }
+
+    function bars(id, items, unit) {
+        var max = 1;
+        items.forEach(function (it) { if (it.value > max) max = it.value; });
+        var html = '';
+        items.forEach(function (it) {
+            var w = Math.max(1.5, it.value / max * 100);
+            html += '<div class="dsa-bar-row"><div class="dsa-bar-label">' + esc(it.label) + '</div>' +
+                    '<div class="dsa-bar-track"><div class="dsa-bar-fill ' + it.cls + '" style="width:' + w + '%"></div></div>' +
+                    '<div class="dsa-bar-value">' + it.value.toLocaleString() + ' ' + unit + '<span> &middot; ' + esc(it.extra) + '</span></div></div>';
+        });
+        document.getElementById(id).innerHTML = html;
+    }
+
+    function ratio(a, b) {
+        var r = a / Math.max(1, b);
+        return r >= 10 ? Math.round(r).toLocaleString() : r.toFixed(1);
+    }
+
+    function render(r) {
+        bars('sortBars', [
+            { label: 'Insertion sort', value: r.insertion.comparisons, cls: 'slow', extra: r.insertion.moves.toLocaleString() + ' moves, ' + fmtTime(r.insertion.nanos) },
+            { label: 'Merge sort', value: r.merge.comparisons, cls: 'fast', extra: r.merge.moves.toLocaleString() + ' moves, ' + fmtTime(r.merge.nanos) }
+        ], 'comparisons');
+        var sn = document.getElementById('sortNote');
+        sn.style.display = 'block';
+        sn.innerHTML = 'To sort <strong>' + r.n.toLocaleString() + '</strong> courses, merge sort used about <strong>' +
+            ratio(r.insertion.comparisons, r.merge.comparisons) + 'x fewer</strong> comparisons than insertion sort.';
+
+        bars('searchBars', [
+            { label: 'Linear search', value: r.linear.comparisons, cls: 'slow', extra: fmtTime(r.linear.nanos) },
+            { label: 'Binary search', value: r.binary.comparisons, cls: 'fast', extra: fmtTime(r.binary.nanos) }
+        ], 'comparisons');
+        var se = document.getElementById('searchNote');
+        se.style.display = 'block';
+        se.innerHTML = 'Looking for <strong>' + esc(r.target) + '</strong> (the last course in the unsorted list), binary search needed <strong>' +
+            r.binary.comparisons + '</strong> comparisons and linear search needed <strong>' + r.linear.comparisons.toLocaleString() + '</strong>.';
+    }
+
+    function run() {
+        call('performance', { n: val('n') }).then(function (d) {
+            show(d.message, d.ok);
+            if (d.ok) render(d.result);
+        }).catch(fail);
+    }
+
+    function quick(n) { document.getElementById('n').value = n; run(); }
+
+</script>
+</body>
+
+</html>
